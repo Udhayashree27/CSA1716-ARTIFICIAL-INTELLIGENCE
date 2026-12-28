@@ -1,0 +1,43 @@
+from collections import deque
+def water_jug(capacity_a, capacity_b, target):
+    queue = deque([(0, 0)])
+    visited = set()
+    parent = {}
+    while queue:
+        a, b = queue.popleft()
+        if (a, b) in visited:
+            continue
+        visited.add((a, b))
+        if a == target or b == target:
+            print("Solution Steps:")
+            path = []
+            state = (a, b)
+            while state is not None:
+                path.append(state)
+                state = parent.get(state)
+            for step in reversed(path):
+                print(step)
+
+            return
+
+        next_states = [
+            (capacity_a, b),
+            (a, capacity_b),
+            (0, b),
+            (a, 0),
+            (a - min(a, capacity_b - b),
+             b + min(a, capacity_b - b)),
+            (a + min(b, capacity_a - a),
+             b - min(b, capacity_a - a))
+        ]
+
+        for state in next_states:
+
+            if state not in visited and state not in parent:
+                parent[state] = (a, b)
+                queue.append(state)
+
+    print("No solution found")
+
+
+water_jug(4, 3, 2)
