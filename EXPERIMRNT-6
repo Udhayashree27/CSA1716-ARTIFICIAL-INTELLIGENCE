@@ -1,0 +1,24 @@
+
+rooms = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+position = 'A'
+
+while True:
+    print("Vacuum cleaner at room:", position)
+
+    if rooms[position] == 'Dirty':
+        print("Cleaning room", position)
+        rooms[position] = 'Clean'
+
+    if position == 'A':
+        position = 'B'
+    else:
+        if rooms['A'] == 'Clean' and rooms['B'] == 'Clean':
+            break
+        position = 'A'
+
+print("Final Room Status:", rooms)
+print("Both rooms are clean!")
